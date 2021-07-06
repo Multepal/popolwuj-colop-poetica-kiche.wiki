@@ -1,4 +1,7 @@
-Welcome to the Wiki of Sam Colop's Poetic K'iche' Edition of the _Popol Wuj_!
+Welcome to the Wiki of Luis Enrique Sam Colop's 1999 Poetic K'iche' Edition of the _Popol Wuj_!
+¡Bienvenidxs al Wiki de la edición poética K’iche’ del _Popol Wuj_ por Luis Enrique Sam Colop del 1999!
+
+**Si gusta leer en español, haz clic aquí**
 
 **Encoding Conventions and Guidelines**
 1. Parts
@@ -64,7 +67,6 @@ To properly encode the distinction between the header text and the non-header te
 
 Colop's edition of the _Popol Wuj_ uses individual line alignment to show the poetic groupings that occur throughout the text. 
 
-Bienvenidxs al Wiki de la versión poética K’iche’ del _Popol Wuj_ por Sam Colop!
 
 **Formato y guías para la codificación**
 
