@@ -28,9 +28,18 @@ Immediately after this element, the name of the part will be encoded in a `<head
 
 Sections are the next level of division in the text. They are signaled in the text through bolded lines. This means that the "title" of the section is both a header and part of the text itself. Here we will mention how the section title interacts with the text, and how each case will be encoded. In particular, the `<seg>` element will signal the header while not interrupting the flow of the text.
 
-**Case 3: Section titles interact with non-bolded text**
+** Case 1: Section titles separate from non-bolded text
 
-Considering the following beginning of a section (Colop 1999: 30):
+In the case that the section title does not interact with non-bolded text, the title will be encoded as regular lines, but using a `<seg>` element with the following attributes: `<seg rend='caps' type='section-header'>`. For instance, the following section (Colop 1999: 22):
+
+```
+<lg n='0' xml:id='lg01' type='section'>
+    <l n='1'><seg rend='caps' type='section-header'>ARE' UXE' OJER TZIJ WARAL K'ICHE' UB'I'</seg></l>
+```
+
+** Case 3: Section titles interact with non-bolded text
+
+Consider the following beginning of a section (Colop 1999: 30):
 ```
 K'EJE K'UT UTIJTOB'EXIK CHIK WINAQ TZ'AQ
                              WINAQ B'IT KUMAL Tz'aqol
@@ -42,12 +51,12 @@ K'EJE K'UT UTIJTOB'EXIK CHIK WINAQ TZ'AQ
 To properly encode the distinction between the header text and the non-header text, we use the `<seg>` element in this manner:
 
 ```
-<lg n='y' xml:id='lgy' type='section'>
+<lg n='y' xml:id='lg0y' type='section'>
 <l n='x'><seg rend='caps' type='section-header'>K'EJE K'UT UTIJTOB'EXIK CHIK WINAQ TZ'AQ,</l>
 <l n='x+1'><space quantity="29" unit="chars" /><seg rend='caps' type='section-header'>WINAQ B'IT KUMAL</seg> Tz'aqol</l>
 <l n='x+2'><space quantity="46" unit="chars" />B'itol;</l>
 <l n='x+3'><space quantity="46" unit="chars" />Alom,</l>
-<l n='x+4><space quantity="46" unit="chars" />K'ajolom;</l>
+<l n='x+4'><space quantity="46" unit="chars" />K'ajolom;</l>
 
 ```
 
