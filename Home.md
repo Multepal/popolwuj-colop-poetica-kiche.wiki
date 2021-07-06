@@ -28,7 +28,7 @@ Immediately after this element, the name of the part will be encoded in a `<head
 
 Sections are the next level of division in the text. They are signaled in the text through bolded lines. This means that the "title" of the section is both a header and part of the text itself. Here we will mention how the section title interacts with the text, and how each case will be encoded. In particular, the `<seg>` element will signal the header while not interrupting the flow of the text.
 
-** Case 1: Section titles separate from non-bolded text
+**Case 1:** Section titles separate from non-bolded text
 
 In the case that the section title does not interact with non-bolded text, the title will be encoded as regular lines, but using a `<seg>` element with the following attributes: `<seg rend='caps' type='section-header'>`. For instance, the following section (Colop 1999: 22):
 
@@ -37,7 +37,7 @@ In the case that the section title does not interact with non-bolded text, the t
     <l n='1'><seg rend='caps' type='section-header'>ARE' UXE' OJER TZIJ WARAL K'ICHE' UB'I'</seg></l>
 ```
 
-** Case 3: Section titles interact with non-bolded text
+**Case 2:** Section titles interact with non-bolded text
 
 Consider the following beginning of a section (Colop 1999: 30):
 ```
@@ -48,7 +48,7 @@ K'EJE K'UT UTIJTOB'EXIK CHIK WINAQ TZ'AQ
                                               K'ajolom;
 ```
 
-To properly encode the distinction between the header text and the non-header text, we use the `<seg>` element in this manner:
+To properly encode the distinction between the header text and the non-header text, we will end the `<seg>` element after the final bolded text.
 
 ```
 <lg n='y' xml:id='lg0y' type='section'>
@@ -59,6 +59,10 @@ To properly encode the distinction between the header text and the non-header te
 <l n='x+4'><space quantity="46" unit="chars" />K'ajolom;</l>
 
 ```
+
+**3. Individual lines and alignment**
+
+Colop's edition of the _Popol Wuj_ uses individual line alignment to show the poetic groupings that occur throughout the text. 
 
 Bienvenidxs al Wiki de la versión poética K’iche’ del _Popol Wuj_ por Sam Colop!
 
