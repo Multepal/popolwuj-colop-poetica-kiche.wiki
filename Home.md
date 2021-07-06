@@ -32,7 +32,7 @@ Immediately after this element, the name of the part will be encoded in a `<head
 
 Sections are the next level of division in the text. They are signaled in the text through bolded lines. This means that the "title" of the section is both a header and part of the text itself. Here we will mention how the section title interacts with the text, and how each case will be encoded. In particular, the `<seg>` element will signal the header while not interrupting the flow of the text.
 
-**Case 1:** Section titles separate from non-bolded text
+_Case 1:_ Section titles separate from non-bolded text
 
 In the case that the section title does not interact with non-bolded text, the title will be encoded as regular lines, but using a `<seg>` element with the following attributes: `<seg rend='caps' type='section-header'>`. For instance, the following section (Colop 1999: 22):
 
@@ -41,7 +41,7 @@ In the case that the section title does not interact with non-bolded text, the t
     <l n='1'><seg rend='caps' type='section-header'>ARE' UXE' OJER TZIJ WARAL K'ICHE' UB'I'</seg></l>
 ```
 
-**Case 2:** Section titles interact with non-bolded text
+_Case 2:_ Section titles interact with non-bolded text
 
 Consider the following beginning of a section (Colop 1999: 30):
 ```
@@ -68,11 +68,8 @@ To properly encode the distinction between the header text and the non-header te
 
 Colop's edition of the _Popol Wuj_ uses individual line alignment to show the poetic groupings that occur throughout the text. 
 
+**4. Page breaks**
 
-**Formato y guías para la codificación**
+**5. Notes**
 
-1. Partes
-2. Capítulos
-3. Líneas singulares
-4. Paronomasia y grupos de líneas
  
