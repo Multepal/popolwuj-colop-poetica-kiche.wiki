@@ -1,4 +1,5 @@
 Welcome to the Wiki of Luis Enrique Sam Colop's 1999 Poetic K'iche' Edition of the _Popol Wuj_!
+
 ¡Bienvenidxs al Wiki de la edición poética K’iche’ del _Popol Wuj_ por Luis Enrique Sam Colop del 1999!
 
 **[Si gusta leer en español, haz clic aquí](https://github.com/Multepal/popolwuj-colop-poetica-kiche/wiki/Formato-y-gu%C3%ADas-para-la-codificaci%C3%B3n)**
