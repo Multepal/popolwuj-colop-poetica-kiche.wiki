@@ -43,13 +43,15 @@ In the case that the section title does not interact with non-bolded text, the t
 
 _Case 2:_ Section titles interact with non-bolded text
 
-Consider the following beginning of a section (Colop 1999: 30):
+Consider the following beginning of a section :
 ```
 K'EJE K'UT UTIJTOB'EXIK CHIK WINAQ TZ'AQ
                              WINAQ B'IT KUMAL Tz'aqol
                                               B'itol;
                                               Alom,
                                               K'ajolom;
+
+                                              (Colop 1999: 30)
 ```
 
 To properly encode the distinction between the header text and the non-header text, we will end the `<seg>` element after the final bolded text.
@@ -66,7 +68,49 @@ To properly encode the distinction between the header text and the non-header te
 
 **3. Individual lines and alignment**
 
-Colop's edition of the _Popol Wuj_ uses individual line alignment to show the poetic groupings that occur throughout the text. 
+Colop's edition of the _Popol Wuj_ uses individual line alignment to show the poetic groupings that occur throughout the text. This is done primarily through indentation, with the highlighted word or word-part (morpheme, specifically) aligned with the proper grouping. We lay out some examples below:
+
+_Case 1: Basic word alignment_
+```
+K'o nab'e wujil,
+ojer tzib'am puch,
+xa ewal uwach ilol re,
+              b'isol re.
+
+Había un libro original,
+que fue escrito antiguamente,
+sólo que están ocultos quienes lo leen
+                       quienes lo interpretan.
+
+                       (Colop 1999: 22; Colop 2007: 23)
+```
+
+_Case 2: word-part/morpheme alignment_
+```
+xa ajkun xk'amowik ri k'uwal,
+           yamanik,
+
+fue un médico quien tomó sus joyas y
+                         sus gemas;
+
+                         (Colop 1999: 45; Colop 2007: 50)
+```
+
+In order to encode what Sam Colop calls _semantic rhyme_, these alignments will be preserved through the `<space>` TEI element. This allows us to show intentful alignment using characters as the base units. Using a Python algorithm on an accurately indented plaintext version of the text, we can generate the number of character whitespaces necessary to align these lines. The encoding of the above examples would thus be:
+
+_Case 1 Encoding_
+```
+<l n='x'>K'o nab'e wujil,</l>
+<l n='x+1'>ojer tzib'am puch,</l>
+<l n='x+2'>xa ewal uwach ilol re,</l>
+<l n='x+3'><space quantity='14' unit='chars' />b'isol re.</l>
+```
+
+_Case 2 Encoding_
+```
+<l n='x'>xa ajkun xk'amowik ri k'uwal,</l>
+<l n='x+1'><space quantity='11' unit='chars' />yamanik</l>
+```
 
 **4. Page breaks**
 
