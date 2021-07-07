@@ -4,14 +4,15 @@ Welcome to the Wiki of Luis Enrique Sam Colop's 1999 Poetic K'iche' Edition of t
 
 **[Si gusta leer en español, haz clic aquí](https://github.com/Multepal/popolwuj-colop-poetica-kiche/wiki/Formato-y-gu%C3%ADas-para-la-codificaci%C3%B3n)**
 
-**Encoding Conventions and Guidelines**
+# **Encoding Conventions and Guidelines**
+Topics discussed:
 1. Parts
 2. Sections
 3. Individual lines and alignment
 4. Pagebreaks
 5. Notes
 
-**1. Parts**
+## **1. Parts**
 
 Colop divides the text into five parts. These parts are numbered and named in K'iche', with the following order:
 1. Nab'e
@@ -28,9 +29,9 @@ Immediately after this element, the name of the part will be encoded in a `<head
 <div type="part" n="1">
     <head>NAB'E</head>
 ```
-**2. Sections**
+## **2. Sections**
 
-Sections are the next level of division in the text. They are signaled in the text through bolded lines. This means that the "title" of the section is both a header and part of the text itself. Here we will mention how the section title interacts with the text, and how each case will be encoded. In particular, the `<seg>` element will signal the header while not interrupting the flow of the text.
+Sections are the next level of division in the text. They are signaled in the text through grey bolded uppercase lines. This means that the header of the section is both a header and part of the text itself. Here we will mention how the section title interacts with the text, and how each case will be encoded. In particular, the `<seg>` element will signal the header while not interrupting the flow of the text.
 
 _Case 1:_ Section titles separate from non-bolded text
 
@@ -62,11 +63,12 @@ To properly encode the distinction between the header text and the non-header te
 <l n='x+1'><space quantity="29" unit="chars" /><seg rend='caps' type='section-header'>WINAQ B'IT KUMAL</seg> Tz'aqol</l>
 <l n='x+2'><space quantity="46" unit="chars" />B'itol;</l>
 <l n='x+3'><space quantity="46" unit="chars" />Alom,</l>
-<l n='x+4'><space quantity="46" unit="chars" />K'ajolom;</l>
-
+<l n='x+4'><space quantity="46" unit="chars" />K'ajolom;</l>*
 ```
+*The use of the `<space>` element will be discussed below.
 
-**3. Individual lines and alignment**
+
+## **3. Individual lines and alignment**
 
 Colop's edition of the _Popol Wuj_ uses individual line alignment to show the poetic groupings that occur throughout the text. This is done primarily through indentation, with the highlighted word or word-part (morpheme, specifically) aligned with the proper grouping. We lay out some examples below:
 
@@ -112,8 +114,8 @@ _Case 2 Encoding_
 <l n='x+1'><space quantity='11' unit='chars' />yamanik</l>
 ```
 
-**4. Page breaks**
+## **4. Page breaks**
 
-**5. Notes**
+## **5. Notes**
 
  
