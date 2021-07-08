@@ -118,4 +118,18 @@ _Case 2 Encoding_
 
 ## **5. Notes**
 
+Notes are signaled in the text by a superscript number following the relevant term(s), and a corresponding note body in either the left or right margin of the page. Following the U.Va. Library [TEI Encoding Guidelines](https://dcs.library.virginia.edu/digital-stewardship-services/tei-encoding-guidelines/#note), we distinguish between the note reference and the note body.
+
+Within the note reference, superscript numbers will be marked with a `<ref>` element with a corresponding `target` attribute that matches the unique `xml:id` attribute on the note itself. Marking up the superscripted number is done with an `<hi>` element with a corresponding `rend` attribute set equal to `superscription`. 
+
+The note body immediately follows the referenced line. This is marked up with a `<note>` element, with the corresponding attribute `xml:id` set equal to `n` and the superscripted number (e.g. note 37 appears as `n37`), and the attribute `place` set equal to which margin the note appears on (`left` or `right`). The `<note>` element is followed by a `<seg>` and `<hi>` element to mark the superscript number, and the note contents.
+
+See the below example:
+
+```
+<l n='x'>-Maja b'i qab'i, xa ojub'om<ref target='n109'><hi rend='superscription'>109</hi></ref>,</l>
+<note xml:id='n109' place='right'><seg type='note-symbol'><hi rend='superscription'>109</hi></seg>'Somos cerbataneros/cazadores'; viene de <hi rend="bold">ub' ~ wub'</hi>, cerbatana'.</note>
+<l n='x+1'>...</l>
+```
+
  
