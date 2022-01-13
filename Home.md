@@ -118,7 +118,7 @@ _Case 2 Encoding_
 
 ## **4. Page breaks**
 
-While this encoding of Colop's edition of the _Popol Wuj_ captures the logical form of the text, it may serve useful in different visual versions of the text to preserve the page breaks from the original text. To this end, we encode these breaks as milestones using the `<pb>` element with an `@xml:id` attribute set to a unique identifier of the page. For instance, page 24 of the text would have the milestone `<pb xml:id="colop1999-024"`.
+While this encoding of Colop's edition of the _Popol Wuj_ captures the logical form of the text, it may serve useful in different visual versions of the text to preserve the page breaks from the original text. To this end, we encode these breaks as milestones using the `<pb>` element with an `@xml:id` attribute set to a unique identifier of the page. For instance, page 24 of the text would have the milestone `<pb xml:id="colop1999-024">`.
 
 ## **5. Notes**
 
