@@ -21,25 +21,27 @@ Colop divides the text into five parts. These parts are numbered and named in K'
 4. Ukaj
 5. Ro'
 
-These parts are encoded at minimum using the following element and attributes: `<div type="part">`. This element is the largest division of the text. For easier future processing, these parts will also have an @n attribute corresponding to their order.
+These parts are encoded at minimum using the following element and attributes: `<div type="nima-tasik">`. Here, the type attribute is set to mean "major section". This element is the largest division of the text.
 
 Immediately after this element, the name of the part will be encoded in a `<head>` element. For instance:
 
 ```
-<div type="part" n="1">
+<div type="nima-tasik">
     <head>NAB'E</head>
 ```
 ## **2. Sections**
 
-Sections are the next level of division in the text. They are signaled in the text through grey bolded uppercase lines. This means that the header of the section is both a header and part of the text itself. Here we will mention how the section title interacts with the text, and how each case will be encoded. In particular, the `<seg>` element will signal the header while not interrupting the flow of the text.
+Sections are the next level of division in the text. They are signaled in the text through grey bolded uppercase lines. These sections will be encoded using the `<lg>` element, with a `@type` attribute set to "tasik" (meaning "section" in K'iche', as recommended by scholar Ajpub' Pablo García Ixmatá), and an `@xml:id` attribute set to `lgPART.SECTION`, e.g. the first section in part 1 (NAB'E) would be `lg1.01`. 
+
+The header of the section is both a header and part of the text itself. Here we will mention how the section title interacts with the text, and how each case will be encoded. In particular, the `<seg>` element will signal the header while not interrupting the flow of the text.
 
 _Case 1:_ Section titles separate from non-bolded text
 
-In the case that the section title does not interact with non-bolded text, the title will be encoded as regular lines, but using a `<seg>` element with the following attributes: `<seg rend='caps' type='section-header'>`. For instance, the following section (Colop 1999: 22):
+In the case that the section title does not interact with non-bolded text, the title will be encoded as regular lines, but using a `<seg>` element with the following attributes: `<seg rend='caps' type='uwach-tasik'>`. Here, the type attribute set to `uwach-tasik` means "section-header". For instance, the following section (Colop 1999: 22):
 
 ```
-<lg n='0' xml:id='lg01' type='section'>
-    <l n='1'><seg rend='caps' type='section-header'>ARE' UXE' OJER TZIJ WARAL K'ICHE' UB'I'</seg></l>
+<lg n='0' xml:id='lg01' type='tasik'>
+    <l n='1'><seg rend='caps' type='uwach-tasik'>ARE' UXE' OJER TZIJ WARAL K'ICHE' UB'I'</seg></l>
 ```
 
 _Case 2:_ Section titles interact with non-bolded text
@@ -58,9 +60,9 @@ K'EJE K'UT UTIJTOB'EXIK CHIK WINAQ TZ'AQ
 To properly encode the distinction between the header text and the non-header text, we will end the `<seg>` element after the final bolded text.
 
 ```
-<lg n='y' xml:id='lg0y' type='section'>
-<l n='x'><seg rend='caps' type='section-header'>K'EJE K'UT UTIJTOB'EXIK CHIK WINAQ TZ'AQ,</l>
-<l n='x+1'><space quantity="29" unit="chars" /><seg rend='caps' type='section-header'>WINAQ B'IT KUMAL</seg> Tz'aqol</l>
+<lg xml:id='lg0PART.SECTION' type='tasik'>
+<l n='x'><seg rend='caps' type='uwach-tasik'>K'EJE K'UT UTIJTOB'EXIK CHIK WINAQ TZ'AQ,</l>
+<l n='x+1'><space quantity="29" unit="chars" /><seg rend='caps' type='uwach-tasik'>WINAQ B'IT KUMAL</seg> Tz'aqol</l>
 <l n='x+2'><space quantity="46" unit="chars" />B'itol;</l>
 <l n='x+3'><space quantity="46" unit="chars" />Alom,</l>
 <l n='x+4'><space quantity="46" unit="chars" />K'ajolom;</l>*
@@ -116,19 +118,21 @@ _Case 2 Encoding_
 
 ## **4. Page breaks**
 
+While this encoding of Colop's edition of the _Popol Wuj_ captures the logical form of the text, it may serve useful in different visual versions of the text to preserve the page breaks from the original text. To this end, we encode these breaks as milestones using the `<pb>` element with an `@xml:id` attribute set to a unique identifier of the page. For instance, page 24 of the text would have the milestone `<pb xml:id="colop1999-024"`.
+
 ## **5. Notes**
 
-Notes are signaled in the text by a superscript number following the relevant term(s), and a corresponding note body in either the left or right margin of the page. Following the U.Va. Library [TEI Encoding Guidelines](https://dcs.library.virginia.edu/digital-stewardship-services/tei-encoding-guidelines/#note), we distinguish between the note reference and the note body.
+Notes are signaled in the text by a superscript number following the relevant term(s), and a corresponding note body in either the left or right margin of the page. Following the U.Va. Library [TEI Encoding Guidelines](https://dcs.library.virginia.edu/digital-stewardship-services/tei-encoding-guidelines/#note), we distinguish between the note reference, often represented as a superscripted number above the target word or phrase, and the note body, the content of the note itself.
 
-Within the note reference, superscript numbers will be marked with a `<ref>` element with a corresponding `target` attribute that matches the unique `xml:id` attribute on the note itself. Marking up the superscripted number is done with an `<hi>` element with a corresponding `rend` attribute set equal to `superscription`. 
+Within the note reference, superscript numbers will be marked with a `<ref>` element with a corresponding `target` attribute that matches the unique `xml:id` attribute of the note body. Marking up the superscripted number is done with an `<hi>` element with a corresponding `rend` attribute set equal to `superscript`. 
 
-The note body immediately follows the referenced line. This is marked up with a `<note>` element, with the corresponding attribute `xml:id` set equal to `n` and the superscripted number (e.g. note 37 appears as `n37`), and the attribute `place` set equal to which margin the note appears on (`left` or `right`). The `<note>` element is followed by a `<seg>` and `<hi>` element to mark the superscript number, and the note contents.
+The note body immediately follows the referenced line. This is marked up with a `<note>` element, with the corresponding unique attribute `xml:id` set equal to `n` and the superscripted number, padded with 0's to 3 digits (e.g. note 37 appears as `n037`), and the attribute `place` set equal to which margin the note appears on (`left` or `right`). The `<note>` element is followed by a `<seg>` and `<hi>` element to mark the superscript number, and the note contents. The note contents are then encoded as it is formatted in the text.
 
 See the below example:
 
 ```
-<l n='x'>-Maja b'i qab'i, xa ojub'om<ref target='n109'><hi rend='superscription'>109</hi></ref>,</l>
-<note xml:id='n109' place='right'><seg type='note-symbol'><hi rend='superscription'>109</hi></seg>'Somos cerbataneros/cazadores'; viene de <hi rend="bold">ub' ~ wub'</hi>, cerbatana'.</note>
+<l n='x'>-Maja b'i qab'i, xa ojub'om<ref target='n109'><hi rend='superscript'>109</hi></ref>,</l>
+<note xml:id='n109' place='right'><seg type='note-symbol'><hi rend='superscript'>109</hi></seg>'Somos cerbataneros/cazadores'; viene de <hi rend="bold">ub' ~ wub'</hi>, cerbatana'.</note>
 <l n='x+1'>...</l>
 ```
 
