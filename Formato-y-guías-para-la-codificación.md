@@ -19,7 +19,7 @@ Colop divide el texto en cinco partes. Cada parte se nombra en números K'iche's
 4. Ukaj
 5. Ro'
 
-Vamos a codificar estas partes con el elemento y atributo siguiente: `<div type="nima-tasik">`. El atributo `@type` indica el nombre de esta división en K'iche' como "sección mayor". Este elemento define la división más grande del texto.
+Codificamos estas partes con el elemento y atributo siguiente: `<div type="nima-tasik">`. El atributo `@type` indica el nombre de esta división en K'iche', traducido como "sección mayor". Este elemento define la división más grande del texto.
 
 El primer elemento hijo del `<div>` es `<head>`, donde se pone el nombre de la parte (en mayúscula) como aparece en el texto. Por ejemplo:
 
@@ -30,20 +30,24 @@ El primer elemento hijo del `<div>` es `<head>`, donde se pone el nombre de la p
 
 ## **2. Capítulos**
 
-El capítulo es la división siguiente del texto. Aparecen en el texto como líneas grises, en mayúscula, y en letras negritas. El capítulo se codifica usando el elemento `<lg>` y el atributo `@type` con el valor `tasik` ("sección" en K'iche', recomendado por Ajpub' Pablo García Ixmatá), y el atributo `@xml:id` con el valor `lgPARTE.CAPÍTULO`. Por ejemplo, el primer capítulo en la primera parte (NAB'E) sería `lg1.01`.
+El capítulo es la división siguiente del texto. Aparecen en el texto como líneas grises, en mayúscula, y en letras negritas. El capítulo se codifica usando el elemento `<lg>` y el atributo `@type` con el valor `tasik` ("sección" en K'iche', recomendado por Ajpub' Pablo García Ixmatá), y el atributo `@xml:id` con el valor `lgPARTE.CAPÍTULO`; Por ejemplo, el primer capítulo en la primera parte (NAB'E) sería `lg1.01`.
 
-El encabezado del capítulo funciona a la vez como encabezado que parte del mismo texto. Aquí nombraremos como el título del capítulo interactúa con el texto, y como cada caso se realiza en la codificación. En particular, el elemento `<seg>` se usará para indicar el encabezado para no interrupir la codificación.
+El título del capítulo funciona a la vez como encabezado y parte del mismo texto. Aquí nombraremos cómo el título del capítulo interactúa con el texto, y cómo cada caso se realiza en la codificación. En particular, el elemento `<seg>` se usará para indicar el encabezado para no interrumpir la codificación.
 
 _Primer caso_: El título del capítulo es distinto del texto del capítulo
 
+En caso de que el título del capítulo no interactúe con el texto del capítulo, el título se codifica como líneas usando el elemento `<l>` (más información próximamente), pero alrededor de este elemento será el elemento `<seg>` con los atributos siguientes: `<seg rend="caps" type="uwach-tasik">`. El atributo `@rend` tiene como valor `caps` para definir letra mayúscula; el atributo `@type` tiene como valor `uwach-tasik` (encabezado en K'iche'). Por ejemplo, en el comienzo del primer capítulo de Colop:
 
 ```
 <lg n='0' xml:id='lg1.01" type="tasik">
      <l n='1'><seg rend='caps' type='uwach-tasik'>ARE' UXE' OJER TZIJ WARAL K'ICHE' UB'I'</seg></l>
+     ...
+</lg>
 ```
 
 _Segundo caso_: El título del capítulo interactúa con el texto del capítulo
 
+Examinemos el siguiente ejemplo:
 ```
 K'EJE K'UT UTIJOB'EXIK CHIK WINAQ TZ'AQ
                             WINAQ B'IT KUMAL Tz'aqol
@@ -53,6 +57,8 @@ K'EJE K'UT UTIJOB'EXIK CHIK WINAQ TZ'AQ
 
                                              (Colop 1999: 30)
 ```
+
+Para codificar adecuadamente la diferencia entre el fin del título (...KUMAL) y el comienzo del texto (...Tz'aqol), usamos el elemento `<l>` para cada línea, pero envolvemos la parte de la línea que es título con el elemento `<seg>`. Esto nos da el siguiente resultado:
 
 ```
 <lg xml:id='lg0PART.SECTION' type='tasik'>
@@ -66,6 +72,12 @@ K'EJE K'UT UTIJOB'EXIK CHIK WINAQ TZ'AQ
 
 ## **3. Líneas y tabulación**
 
+
+
 ## **4. Numeración de páginas**
 
+Esta codificación del _Popol Wuj_ por Colop captura la forma lógica del texto. Aun así, quizás será útil para diferentes visualizaciones en el futuro si preservamos la división de páginas de la copia original. Para mantener esta división, la codificamos usando el elemento `<pb>` y su atributo `@xml:id` con el valor de una identificación única compuesta de "colop1999-" y el número de página. Por ejemplo, la página 24 del texto tendrá el elemento y atributo: `pb xml:id="colop1999-024"`.
+
 ## **5. Notas**
+Referencias a notas aparecen en el texto con un número en superíndice después del término o frase determinada. El contenido de la nota puede estar en el margen a mano izquierda o derecha. Seguiremos [las guías de codificacion con TEI](https://dcs.library.virginia.edu/digital-stewardship-services/tei-encoding-guidelines/#note) del sistema bibliotecario de la Universidad de Virginia para codificar notas.
+
