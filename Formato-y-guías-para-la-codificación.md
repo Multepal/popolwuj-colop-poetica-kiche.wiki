@@ -72,7 +72,49 @@ Para codificar adecuadamente la diferencia entre el fin del título (...KUMAL) y
 
 ## **3. Líneas y tabulación**
 
+La edición del _Popol Wuj_ de Colop usa el alineamiento para mostrar visualmente los grupos poéticos que ocurren en el texto. El alineamiento se hace por medio de tabulación; la palabra or la parte de la palabra (es decir, el morfema) se alinea con el grupo determinado. Considera los ejemplos siguientes:
 
+_Primer Caso: Alineamiento básico de palabras_
+```
+K'o nab'e wujil,
+ojer tzib'am puch,
+xa ewal uwach ilol re,
+              b'isol re.
+
+Había un libro original,
+que fue escrito antiguamente,
+sólo que están ocultos quienes lo leen
+                       quienes lo interpretan.
+
+                       (Colop 1999: 22; Colop 2007: 23)
+```
+
+_Segundo Caso: Alineamiento de parte de palabra (morfema)_
+```
+xa ajkun xk'amowik ri k'uwal,
+           yamanik,
+
+fue un médico quien tomó sus joyas y
+                         sus gemas;
+
+                         (Colop 1999: 45; Colop 2007: 50)
+```
+
+Para codificar lo que Sam Colop llama _rima semántica_, los alinemientos se codifican por medio del elemento `<space>` de TEI. Esto nos deja preservar la tabulación adecuada usando caracteres blancos (es decir, el espacio blanco como ` `) como la medida principal. Usando un algoritmo de Python en un archivo del texto en formato simple (`.txt`) con la tabulación del texto preservada, podemos generar el número preciso de caracteres blancos para alinear las líneas. Entonces codificamos los ejemplos ya dichos de esta manera:
+
+_Codificación de primer caso_
+```
+<l n='x'>K'o nab'e wujil,</l>
+<l n='x+1'>ojer tzib'am puch,</l>
+<l n='x+2'>xa ewal uwach ilol re,</l>
+<l n='x+3'><space quantity='14' unit='chars' />b'isol re.</l>
+```
+
+_Codificación de segundo caso_
+```
+<l n='x'>xa ajkun xk'amowik ri k'uwal,</l>
+<l n='x+1'><space quantity='11' unit='chars' />yamanik</l>
+```
 
 ## **4. Numeración de páginas**
 
