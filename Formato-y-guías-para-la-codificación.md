@@ -121,5 +121,14 @@ _Codificación de segundo caso_
 Esta codificación del _Popol Wuj_ por Colop captura la forma lógica del texto. Aun así, quizás será útil para diferentes visualizaciones en el futuro si preservamos la división de páginas de la copia original. Para mantener esta división, la codificamos usando el elemento `<pb>` y su atributo `@xml:id` con el valor de una identificación única compuesta de "colop1999-" y el número de página. Por ejemplo, la página 24 del texto tendrá el elemento y atributo: `pb xml:id="colop1999-024"`.
 
 ## **5. Notas**
-Referencias a notas aparecen en el texto con un número en superíndice después del término o frase determinada. El contenido de la nota puede estar en el margen a mano izquierda o derecha. Seguiremos [las guías de codificacion con TEI](https://dcs.library.virginia.edu/digital-stewardship-services/tei-encoding-guidelines/#note) del sistema bibliotecario de la Universidad de Virginia para codificar notas.
+Referencias a notas aparecen en el texto con un número en superíndice después del término o frase determinada. El contenido de la nota puede estar en el margen a mano izquierda o derecha. Seguiremos [las guías de codificacion con TEI](https://dcs.library.virginia.edu/digital-stewardship-services/tei-encoding-guidelines/#note) del sistema bibliotecario de la Universidad de Virginia para codificar notas. Según las guías, diferenciamos entre la referencia de la nota, la cual se representa con un número es superíndice, y el contenido de la nota que contiene el texto relacionado al término o frase mencionando.
 
+Para la referencia de la nota, números en superíndice se marcan usando el elemento `<ref>` con un atributo `@target` que tiene valor igual al `@xml:id` del contenido de la nota. El número en superíndice se preserva usando el elemento `<hi>` y el atributo `@rend` con valor `"superscript"`.
+
+El contenido de la nota se pone después de la línea en que la referencia aparece. De ahí, la nota se codifica con el elemento `<note>`. El primer atributo es `@xml:id` con el valor único a la nota, con formato `n` y el número en superíndice con suficientes `0` para mentener 3 dígitos. El segundo atributo es `@place` con valor al margen en donde aparece la nota (`"left"`, "izquerda"; o `"right"`, "derecha"). El elemento `<note>` tiene como elementos hijos `<seg>` y `<hi>` para marcar el número en superíndice como símbolo de la referencia. Luego, el contenido de la nota se formatea como en el texto, como en el ejemplo siguiente:
+
+```
+<l n='x'>-Maja b'i qab'i, xa ojub'om<ref target='n109'><hi rend='superscript'>109</hi></ref>,</l>
+<note xml:id='n109' place='right'><seg type='note-symbol'><hi rend='superscript'>109</hi></seg>'Somos cerbataneros/cazadores'; viene de <hi rend="bold">ub' ~ wub'</hi>, cerbatana'.</note>
+<l n='x+1'>...</l>
+```
